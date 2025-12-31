@@ -11,17 +11,17 @@ class JupyterTreeInput:
         self.root = root
         self.root.title("基于树结构的 Jupyter 自动输入工具")
         self.root.geometry("600x300")
-        self.status_var = tk.StringVar(value="按 Ctrl+Alt+Enter 或点击 '开始输入' 后，2 秒后自动输入")
+        self.status_var = tk.StringVar(value="按 Ctrl+Alt+v 或点击 '开始输入' 后，2 秒后自动输入")
 
         ttk.Label(root, textvariable=self.status_var, wraplength=550).pack(pady=20)
-        self.btn = ttk.Button(root, text="开始输入 [Ctrl+Alt+Enter]", command=self.start)
+        self.btn = ttk.Button(root, text="开始输入 [Ctrl+Alt+v]", command=self.start)
         self.btn.pack(pady=10)
 
         self.stop_event = threading.Event()
 
         try:
-            keyboard.add_hotkey("ctrl+alt+enter", lambda: self.root.after(0, self.start), suppress=True)
-            print("✅ 快捷键 Ctrl+Alt+Enter 注册成功")
+            keyboard.add_hotkey("ctrl+alt+v", lambda: self.root.after(0, self.start), suppress=True)
+            print("✅ 快捷键 Ctrl+Alt+v 注册成功")
         except Exception as e:
             print(f"❌ 快捷键注册失败: {e}")
             messagebox.showwarning("警告", "快捷键注册失败，请以管理员权限运行")
